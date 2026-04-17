@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Explore Eldoret | Travel Guide</title>
+<meta name="description" content="Complete Eldoret travel guide with attractions, budget tools, tips, and more.">
+
+<style>
+body {
+    font-family: Arial;
+    margin: 0;
+    background: #f4f9f4;
+}
+
+/* Dark mode */
+.dark {
+    background: #121212;
+    color: white;
+}
+
+header {
+    background: #2e8b57;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+nav {
+    background: #3cb371;
+    text-align: center;
+    padding: 10px;
+    position: sticky;
+    top: 0;
+}
+
+nav a {
+    color: white;
+    margin: 8px;
+    text-decoration: none;
+}
+
+section {
+    max-width: 900px;
+    margin: auto;
+    padding: 20px;
+}
+
+.card {
+    background: white;
+    padding: 15px;
+    margin: 10px 0;
+    border-radius: 8px;
+}
+
+.dark .card {
+    background: #1e1e1e;
+}
+
+button {
+    padding: 8px 12px;
+    margin-top: 10px;
+    cursor: pointer;
+}
+
+input {
+    padding: 8px;
+    width: 100%;
+    margin: 5px 0;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Explore Eldoret</h1>
+<p>Your smart travel guide</p>
+<button onclick="toggleDark()">Toggle Dark Mode</button>
+</header>
+
+<nav>
+<a href="#attractions">Attractions</a>
+<a href="#budget">Budget</a>
+<a href="#faq">FAQ</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<section id="attractions">
+<h2>Attractions</h2>
+
+<input type="text" id="search" placeholder="Search places..." onkeyup="searchPlaces()">
+
+<div class="card place">Chepkiit Waterfalls</div>
+<div class="card place">Rupa’s Mall</div>
+<div class="card place">Poa Place Gardens</div>
+
+</section>
+
+<section id="budget">
+<h2>Travel Budget Calculator</h2>
+
+<div class="card">
+<label>Days:</label>
+<input type="number" id="days">
+
+<label>Daily Budget (Ksh):</label>
+<input type="number" id="daily">
+
+<button onclick="calculate()">Calculate</button>
+
+<p id="result"></p>
+</div>
+</section>
+
+<section id="faq">
+<h2>FAQ</h2>
+
+<div class="card">
+<p onclick="toggleFAQ(this)">Is Eldoret safe?</p>
+<p class="answer" style="display:none;">Yes, but always stay alert.</p>
+</div>
+
+<div class="card">
+<p onclick="toggleFAQ(this)">Best time to visit?</p>
+<p class="answer" style="display:none;">June to September is great weather.</p>
+</div>
+
+</section>
+
+<section id="contact">
+<h2>Contact</h2>
+
+<div class="card">
+<input placeholder="Your email">
+<button onclick="subscribe()">Subscribe</button>
+<p id="subMsg"></p>
+</div>
+
+</section>
+
+<script>
+function toggleDark() {
+    document.body.classList.toggle("dark");
+}
+
+function searchPlaces() {
+    let input = document.getElementById("search").value.toLowerCase();
+    let places = document.getElementsByClassName("place");
+
+    for (let i = 0; i < places.length; i++) {
+        let text = places[i].innerText.toLowerCase();
+        places[i].style.display = text.includes(input) ? "" : "none";
+    }
+}
+
+function calculate() {
+    let days = document.getElementById("days").value;
+    let daily = document.getElementById("daily").value;
+    document.getElementById("result").innerText =
+        "Estimated cost: Ksh " + (days * daily);
+}
+
+function toggleFAQ(el) {
+    let answer = el.nextElementSibling;
+    answer.style.display =
+        answer.style.display === "none" ? "block" : "none";
+}
+
+function subscribe() {
+    document.getElementById("subMsg").innerText =
+        "Subscribed successfully!";
+}
+</script>
+
+</body>
+</html>
